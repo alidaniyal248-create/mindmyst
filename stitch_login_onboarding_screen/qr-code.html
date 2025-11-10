@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan QR Code - AI Task Hub</title>
+    <style>
+        body {
+            background: #0F0F1A;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #00FFFF;
+            text-shadow: 0 0 10px #00FFFF;
+            margin-bottom: 20px;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            max-width: 500px;
+            text-align: center;
+        }
+        #qrcode {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .url {
+            background: rgba(108, 99, 255, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            word-break: break-all;
+            font-family: monospace;
+            color: #00FFFF;
+        }
+    </style>
+</head>
+<body>
+    <h1>📱 AI Task Hub - Mobile Access</h1>
+    
+    <div class="instructions">
+        <h2>📋 Instructions:</h2>
+        <p>1. Make sure your phone is on the same WiFi</p>
+        <p>2. Open camera or QR scanner on your phone</p>
+        <p>3. Scan the QR code below</p>
+        <p>4. Open the link in your phone's browser</p>
+    </div>
+
+    <div id="qrcode">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://192.168.100.208:3001" alt="QR Code">
+    </div>
+
+    <div class="url">
+        <strong>Or manually type this URL in your phone browser:</strong><br>
+        http://192.168.100.208:3001
+    </div>
+
+    <div style="margin-top: 30px; padding: 20px; background: rgba(0, 255, 255, 0.1); border-radius: 12px; max-width: 500px;">
+        <h3 style="color: #00FFFF; margin-top: 0;">✅ Backend Server Status:</h3>
+        <p>✅ Running on port 3001</p>
+        <p>✅ Your IP: 192.168.100.208</p>
+        <p>✅ Ready to accept connections!</p>
+        
+        <h3 style="color: #00FFFF; margin-top: 20px;">🔐 Test Credentials:</h3>
+        <p><strong>Admin:</strong> admin@test.com / admin123</p>
+        <p><strong>Lead:</strong> lead@test.com / lead123</p>
+        <p><strong>Employee:</strong> emp@test.com / emp123</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Lead Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+.glassmorphic { background: rgba(47, 47, 68, 0.4); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+</style>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: { "primary": "#6C63FF", "accent": "#00FFFF", "background-dark": "#0F0F1A" },
+      fontFamily: { "display": ["Manrope", "sans-serif"] }
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<main class="flex-1 pb-24">
+<div class="flex items-center p-4 pb-2 justify-between">
+<h1 class="text-white text-xl font-bold leading-tight tracking-tight flex-1" id="leadName">Hello, Team Lead</h1>
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-transparent text-white" onclick="logout()">
+<span class="material-symbols-outlined text-3xl">logout</span>
+</button>
+</div>
+<div class="p-4 space-y-6">
+<div class="flex flex-col gap-2 rounded-xl p-6 glassmorphic">
+<p class="text-gray-300 text-base font-medium">My Team Tasks</p>
+<p class="text-white text-4xl font-bold" id="teamTaskCount">0</p>
+</div>
+<div class="space-y-3">
+<h3 class="text-white text-lg font-bold">Team Tasks</h3>
+<div id="taskList" class="space-y-2"></div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-black/30 p-2 backdrop-blur-md">
+<div class="flex justify-around">
+<a class="flex flex-1 flex-col items-center gap-1 p-2 text-primary" href="/lead">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-xs font-semibold">Dashboard</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 p-2 text-gray-400" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-xs">Tasks</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 p-2 text-gray-400" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-xs">Team</p>
+</a>
+</div>
+</nav>
+</div>
+
+<script>
+let currentUser = null;
+
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = '/';
+}
+
+async function loadData() {
+  currentUser = JSON.parse(localStorage.getItem('user'));
+  if (!currentUser || currentUser.role !== 'lead') {
+    window.location.href = '/';
+    return;
+  }
+  
+  document.getElementById('leadName').textContent = `Hello, ${currentUser.name}`;
+  
+  try {
+    const response = await fetch(`http://localhost:3000/api/tasks/${currentUser.id}`);
+    const tasks = await response.json();
+    
+    document.getElementById('teamTaskCount').textContent = tasks.length;
+    
+    const taskList = document.getElementById('taskList');
+    taskList.innerHTML = tasks.map(task => `
+      <div class="flex flex-col gap-2 rounded-xl p-4 glassmorphic">
+        <div class="flex justify-between items-start">
+          <p class="text-white text-base font-medium">${task.title}</p>
+          <span class="text-xs px-2 py-1 rounded ${task.completed ? 'bg-green-500/20 text-green-400' : 'bg-yellow-500/20 text-yellow-400'}">
+            ${task.completed ? 'Done' : 'In Progress'}
+          </span>
+        </div>
+        <p class="text-gray-400 text-sm">Due: ${task.dueTime}</p>
+        <div class="w-full h-2 rounded-full bg-white/10">
+          <div class="h-2 rounded-full bg-accent" style="width: ${task.progress}%;"></div>
+        </div>
+      </div>
+    `).join('');
+  } catch (error) {
+    console.error('Error loading tasks:', error);
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>

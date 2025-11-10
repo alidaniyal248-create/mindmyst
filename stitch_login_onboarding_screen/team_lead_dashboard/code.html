@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Lead Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00BFFF",
+                        "background-light": "#f0f2f5",
+                        "background-dark": "#1E1E1E",
+                        "surface-dark": "#2A2A2A",
+                        "surface-light": "#ffffff",
+                        "secondary-text-dark": "#B0B0B0",
+                        "secondary-text-light": "#657786",
+                        "success": "#0bda54",
+                        "danger": "#fa5f38"
+                    },
+                    fontFamily: {
+                        "display": ["Poppins", "Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            @apply font-display;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative min-h-screen w-full flex-col font-display">
+<!-- Top App Bar -->
+<div class="flex items-center bg-surface-light dark:bg-surface-dark p-4 pb-3 justify-between sticky top-0 z-10 shadow-md">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Team Lead profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDptqVyrDudDvqmeI_1bJ3h0LWr-LGsTWwEWd4_LnkTu6mxZRZeZd3ywXRIWG3kAjBURm4KWH2i-gmpF87arEW7LdSmJutge6MUjbnyKCnHQ-r04jcOJtnR56ti2xZDEsZoQmZQaYMzpsb52q7gMgRHPAIw6wrx2aZ9MXGy_or32chizcPywNfg1iXwfJiS0VULPnGJPu9J0CrHbmtP0DMUMayhrnZrmFyceVuF-gzDeFNQgucOJswXIelD5506ClQ78NA7eX_WCIeV");'></div>
+</div>
+<h1 class="text-zinc-900 dark:text-white text-xl font-bold leading-tight">Team Dashboard</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-zinc-900 dark:text-white">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</div>
+</div>
+<main class="p-4 space-y-6 pb-24">
+<!-- Stats Section -->
+<div class="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4">
+<div class="flex min-w-[160px] flex-1 flex-col gap-2 rounded-lg p-4 bg-surface-light dark:bg-surface-dark shadow-sm">
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">Team Progress</p>
+<p class="text-zinc-900 dark:text-white tracking-light text-2xl font-bold leading-tight">76%</p>
+<p class="text-success text-sm font-medium leading-normal">+5%</p>
+</div>
+<div class="flex min-w-[160px] flex-1 flex-col gap-2 rounded-lg p-4 bg-surface-light dark:bg-surface-dark shadow-sm">
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">Pending Review</p>
+<p class="text-zinc-900 dark:text-white tracking-light text-2xl font-bold leading-tight">5</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">in queue</p>
+</div>
+<div class="flex min-w-[160px] flex-1 flex-col gap-2 rounded-lg p-4 bg-surface-light dark:bg-surface-dark shadow-sm">
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">Overdue Tasks</p>
+<p class="text-zinc-900 dark:text-white tracking-light text-2xl font-bold leading-tight">2</p>
+<p class="text-danger text-sm font-medium leading-normal">-1 this week</p>
+</div>
+<div class="flex min-w-[160px] flex-1 flex-col gap-2 rounded-lg p-4 bg-surface-light dark:bg-surface-dark shadow-sm">
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">Members Active</p>
+<p class="text-zinc-900 dark:text-white tracking-light text-2xl font-bold leading-tight">8/10</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-medium leading-normal">online</p>
+</div>
+</div>
+<!-- Tasks Section -->
+<div>
+<h2 class="text-zinc-900 dark:text-white text-xl font-bold leading-tight tracking-tight pb-3 pt-2">My Team's Tasks</h2>
+<!-- Chips -->
+<div class="flex gap-3 pb-4 overflow-x-auto -mx-4 px-4">
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-primary pl-4 pr-4"><p class="text-white text-sm font-medium leading-normal">All</p></div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark pl-4 pr-4">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">Pending</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark pl-4 pr-4">
+<p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">In Progress</p>
+</div>
+<div class="flex h-9 shrink-0 cursor-pointer items-center justify-center gap-x-2 rounded-lg bg-surface-light dark:bg-surface-dark pl-4 pr-4"><p class="text-zinc-900 dark:text-white text-sm font-medium leading-normal">Done</p></div>
+</div>
+<!-- Task List Items -->
+<div class="space-y-3">
+<div class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 min-h-[72px] rounded-lg shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex flex-col justify-center">
+<p class="text-zinc-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Develop User Authentication API</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal line-clamp-2">Due: 24 Dec 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUKAe9IjTTE4gen2sMIBugJ1paUgK4xgMSdtmFOtVtKAjeTWsGfRyLGcZCp29iZ4F4JtU8tpZu_qG-7Cg79xYkwLmIFYjLdUeXeykK5XLflUd4D3jLKQAFQqzFrbZq-OLencUrKHMLxf4YGxQl19uGHKCmvrAREFw7J75izAQrbVcfNP1Fbzsd_AIKMVcyvclBBIe8YMVoeK532j1_Vn1Z8wM6IeYm1sl9Je2UVGrDIveJ-gbX-2v96HeHwW12QhCvvmjlrRmOwkig");'></div>
+<div class="w-2 h-2 rounded-full bg-orange-400" data-alt="In Progress status indicator"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 min-h-[72px] rounded-lg shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex flex-col justify-center">
+<p class="text-zinc-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Design Onboarding Screens</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal line-clamp-2">Due: 28 Dec 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTuofqlibn5M5JT5ME0bZpjuC_-J30fFjmneFwIDKwYgdH14zILL1UUz3ScSzzYVffMksgmHVsQEDEnIlATAa9mvT3Xk8BJSeSzRTKjKiSAXmyWp_7fCkmN3VCsXKF20HNoXNx4h40gddDW8zKev574Pz5AIk3OHJGVO3ogR1zf1i7ivtvP4wnCzKcR0HVgwJJfZ9a1BSx3hp-QW0ypUbZa35cLLtX1ZE3FqbWIEYU6SImthxGf-teb_hVJ1YQNBHatesBK1azaPcI");'></div>
+<div class="w-2 h-2 rounded-full bg-red-500" data-alt="Pending status indicator"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-4 min-h-[72px] rounded-lg shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="flex flex-col justify-center">
+<p class="text-zinc-900 dark:text-white text-base font-medium leading-normal line-clamp-1">Fix Critical Bug in Payment Gateway</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal leading-normal line-clamp-2">Due: 20 Dec 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCLSflIWF44216V2WoTNI7gxKLcS8qn2Wz9Ty0RXqzwiqDzIVcuDMaO2JpzChymIkfvtlYNDPMfYWgAFRCc_dDR6K_AQd6TrHHyIvCWFHsDk7ZkeJbZP29zRZHDtzi-bDNkJBCTODDq5WpF8M87XOI30VnILIOTVNqvbOhNFGJX8S9eiWX0abhS92xJqElN5GMe_y2HnRINPx7NwpWjyliHiZLLdv-9d-5dfL1_Wwhra68kUROQTSUdMXJu8hmBIyTujPmFdVN393Qe");'></div>
+<div class="w-2 h-2 rounded-full bg-green-500" data-alt="Done status indicator"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Team Chat Section -->
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-lg shadow-sm space-y-4">
+<h2 class="text-zinc-900 dark:text-white text-xl font-bold leading-tight tracking-tight">Team Communication</h2>
+<div class="flex items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8 shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCL6KcNR7r0EdA_RIXw5fVXe9oxSrLMC3KcCk-vHxzioTTMe4X_u5qEQf57w8_CQvXCaV8El7FRDiGYbp1WxowfywXFjTlIRFajMfKINapESFQvd1WriT_M5REktEuSMS6-dwIYnubwlFOBvbOEXFXR8zj-o-JO7jMNFXedekxT2P6Okq16HO4B3FAtkiSZfwFOSxIOKuyrkh6Jer3m8YkelAspKfSBYOgP_u2-WQbZzLcXVmImXtt7s8gDeo-mcBXnTMIc4oNIHu8T");'></div>
+<div class="flex flex-col">
+<p class="text-zinc-900 dark:text-white text-sm font-semibold">Alex Johnson</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal">Hey, I've pushed the latest changes for the auth API. Ready for review.</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-8 w-8 shrink-0" data-alt="User avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBckjGR4qL-uVQ5yb1ZG5CbHDkuAbfJN-kROC50I-rC-wj6ShQLYqjBwbh6AfI-KD7XTJrK_Mm5ioTHe5KUG_KFZjuQLA7RB_VonXqN__fNUVekWr9qbcnCHylgN4VOVgxUY-8iNZAAPqxLaZ6cTYgdDgOMIOrKVq6JP5kQL9AMBImtOk2Yw5cotM4R0DN0Q9EaJOXLn85YoUBl3-tYDEdXE1PLuBJtALveY7O4sW80Q0YeVBvE5J0HMt0VJGdtjtOnD8U_gqKGt21H");'></div>
+<div class="flex flex-col">
+<p class="text-zinc-900 dark:text-white text-sm font-semibold">Sarah Lee</p>
+<p class="text-secondary-text-light dark:text-secondary-text-dark text-sm font-normal">Great! I'll take a look. Also, sharing the Figma link for the new onboarding flow now.</p>
+</div>
+</div>
+<button class="w-full text-center py-2 text-primary font-semibold text-sm rounded-lg hover:bg-primary/10 transition-colors">
+                    Open Chat
+                </button>
+</div>
+</main>
+<!-- Floating Action Buttons -->
+<div class="fixed bottom-6 right-6 z-20 flex flex-col items-center gap-4">
+<button class="flex items-center justify-center h-12 w-12 rounded-full bg-surface-light dark:bg-surface-dark text-primary shadow-lg hover:bg-primary/10">
+<span class="material-symbols-outlined text-2xl">psychology</span>
+</button>
+<button class="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-white shadow-lg">
+<span class="material-symbols-outlined text-4xl">add</span>
+</button>
+</div>
+</div>
+</body></html>

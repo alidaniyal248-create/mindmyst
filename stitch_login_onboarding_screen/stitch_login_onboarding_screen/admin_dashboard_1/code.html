@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .neon-glow {
+            box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff80;
+        }
+        .neon-glow-subtle {
+            box-shadow: 0 0 2px #00ffff, 0 0 5px #00ffff, 0 0 8px #00ffff60;
+        }
+        .neumorphic-inset {
+            box-shadow: inset 2px 2px 4px #00000040, inset -2px -2px 4px #ffffff1a;
+        }
+        .glassmorphic {
+            background: rgba(47, 47, 68, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#6C63FF", /* Royal Purple */
+              "accent": "#00FFFF",  /* Electric Cyan */
+              "background-light": "#0F0F1A", /* For this design, light and dark are the same dark theme */
+              "background-dark": "#0F0F1A",  /* Deep Night */
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Main Content Area -->
+<main class="flex-1 pb-24">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-white text-3xl">menu</span>
+</div>
+<h1 class="text-white text-xl font-bold leading-tight tracking-tight flex-1">Hello, Admin</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent text-white">
+<span class="material-symbols-outlined text-white text-3xl">account_circle</span>
+</button>
+</div>
+</div>
+<!-- Stats Section -->
+<div class="flex flex-col gap-6 p-4">
+<!-- Stat Card 1 -->
+<div class="flex flex-col gap-2 rounded-xl p-6 glassmorphic neumorphic-inset neon-glow-subtle">
+<p class="text-gray-300 text-base font-medium leading-normal">Total Employees</p>
+<p class="text-white tracking-light text-4xl font-bold leading-tight">125</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col gap-2 rounded-xl p-6 glassmorphic neumorphic-inset neon-glow-subtle">
+<p class="text-gray-300 text-base font-medium leading-normal">Active Tasks</p>
+<p class="text-white tracking-light text-4xl font-bold leading-tight">42</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col gap-4 rounded-xl p-6 glassmorphic neumorphic-inset neon-glow-subtle">
+<p class="text-gray-300 text-base font-medium leading-normal">Daily Attendance</p>
+<div class="flex items-center justify-between gap-4">
+<p class="text-white tracking-light text-4xl font-bold leading-tight">92%</p>
+<!-- Donut Chart Placeholder -->
+<div class="relative flex h-20 w-20 items-center justify-center">
+<svg class="h-full w-full -rotate-90 transform" viewbox="0 0 36 36">
+<circle class="stroke-current text-white/10" cx="18" cy="18" fill="none" r="16" stroke-width="2"></circle>
+<circle class="stroke-current text-accent" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100" stroke-dashoffset="8" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<span class="absolute text-accent text-sm font-bold">92%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-5 z-10">
+<button class="flex h-16 w-16 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary text-white text-base font-bold leading-normal tracking-wider shadow-lg neon-glow" style="box-shadow: 0 0 8px #00ffff, 0 0 16px #00ffff, 0 0 24px #6C63FF;">
+<span class="material-symbols-outlined text-4xl">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-black/30 p-2 backdrop-blur-md">
+<div class="flex justify-around">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full p-2 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-xs font-semibold leading-normal">Dashboard</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full p-2 text-gray-400 hover:text-white" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-xs font-medium leading-normal">Tasks</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full p-2 text-gray-400 hover:text-white" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-xs font-medium leading-normal">Employees</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 rounded-full p-2 text-gray-400 hover:text-white" href="#">
+<span class="material-symbols-outlined">summarize</span>
+<p class="text-xs font-medium leading-normal">Reports</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

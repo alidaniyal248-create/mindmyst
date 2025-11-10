@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6C63FF",
+            "accent": "#00FFFF",
+            "background-light": "#0F0F1A", 
+            "background-dark": "#0F0F1A",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+          boxShadow: {
+            'glow-accent': '0 0 15px 0 rgba(0, 255, 255, 0.6), 0 0 5px 0 rgba(0, 255, 255, 0.5)',
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col text-white">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center justify-between p-4 bg-background-dark/80 backdrop-blur-sm">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<h2 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em]">Task Details</h2>
+<div class="size-10 shrink-0"></div> <!-- Spacer -->
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-2 pb-28">
+<!-- Main Content Card (Glassmorphism) -->
+<div class="flex w-full flex-col gap-6 rounded-xl glassmorphism p-6">
+<!-- Task Title -->
+<h1 class="text-3xl font-bold leading-tight tracking-tight text-white">Develop User Authentication Flow</h1>
+<!-- Info List -->
+<div class="flex flex-col gap-4">
+<!-- Deadline -->
+<div class="flex items-center gap-4">
+<div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm text-white/70">Due Date</span>
+<p class="text-base font-medium leading-normal text-white">Friday, Oct 27 @ 5:00 PM</p>
+</div>
+</div>
+<!-- Assigned By -->
+<div class="flex items-center gap-4">
+<div class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-2xl">person</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm text-white/70">Assigned by</span>
+<p class="text-base font-medium leading-normal text-white">Jane Doe</p>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<hr class="border-white/10"/>
+<!-- Description -->
+<div>
+<h3 class="text-lg font-bold leading-tight tracking-[-0.015em] mb-3">Description</h3>
+<p class="text-base font-normal leading-relaxed text-white/80">
+            Implement the complete user authentication flow, including sign-up, login, and password reset functionalities. Ensure all endpoints are secure and integrate with the existing user database. The design must be responsive and follow the provided mockups.
+          </p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<footer class="fixed bottom-0 left-0 w-full p-4 bg-gradient-to-t from-background-dark to-transparent">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary py-4 px-6 text-lg font-bold text-white shadow-glow-accent transition-transform duration-200 active:scale-95">
+<span class="material-symbols-outlined">check_circle</span>
+        Mark as Complete
+      </button>
+</footer>
+</div>
+</body></html>

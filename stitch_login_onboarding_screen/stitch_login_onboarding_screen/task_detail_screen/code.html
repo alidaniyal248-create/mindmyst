@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+      body {
+        font-family: 'Poppins', 'Manrope', sans-serif;
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00BFFF", /* Neon Blue */
+              "background-light": "#f0f2f5", /* A light gray for light mode */
+              "background-dark": "#1E1E1E", /* Charcoal Gray */
+              "surface-dark": "#2a2a2a", /* Slightly lighter charcoal for cards */
+              "text-secondary-dark": "#A9A9A9", /* Light Gray */
+            },
+            fontFamily: {
+              "display": ["Poppins"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem", /* slightly more rounded default */
+              "lg": "0.75rem",
+              "xl": "1rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm p-4 pb-3 justify-between">
+<button class="text-white flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Task Details</h2>
+<div class="w-10"></div> <!-- Spacer -->
+</header>
+<main class="flex-1 px-4 pb-24">
+<!-- Task Title and Status -->
+<section class="mt-2">
+<h1 class="text-white tracking-tight text-[32px] font-bold leading-tight text-left">Develop Authentication API</h1>
+<div class="flex gap-2 pt-4 flex-wrap">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 px-4">
+<p class="text-primary text-sm font-medium leading-normal">In Progress</p>
+</div>
+</div>
+</section>
+<!-- Detail Fields -->
+<section class="mt-6 flex flex-col gap-3">
+<div class="flex items-center gap-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-10 w-10" data-alt="Avatar of Alex Hartman" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCO7ss_7EsUuXCoRxMv8k5o10XfcdX9GBEy5i3N01CrjbW4RAmI-kGGBQ1TGv3N8iSkW-2noEYVm7luwiAKm9mwjB0rR0-065_Qb0CYyBt1nwOvHRJdPf-HEy5prsqxZKVcZqjdTNdjKQwOJYFxInsIXK_O9Sj6bwFevJzENAfQBOCFmSdT0GOSnRJMzrmkJzp3hMxDgdYnTTO7oryZtBAOBMuGqixN2TZNIf1z_FQ2juVRlfBDCMzhxDsNvWvKlNA0YgZm6niqoAZ5");'></div>
+<p class="text-white text-base font-normal leading-normal flex-1 truncate">Alex Hartman</p>
+</div>
+<div class="shrink-0"><p class="text-text-secondary-dark text-sm font-normal leading-normal">Assigned To</p></div>
+</div>
+<div class="flex items-center gap-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-white/10 shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</div>
+<p class="text-white text-base font-normal leading-normal flex-1 truncate">Dec 25, 2024</p>
+</div>
+<div class="shrink-0"><p class="text-text-secondary-dark text-sm font-normal leading-normal">Due Date</p></div>
+</div>
+<div class="flex items-center gap-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-white/10 shrink-0 size-10">
+<span class="material-symbols-outlined text-2xl">priority_high</span>
+</div>
+<p class="text-white text-base font-normal leading-normal flex-1 truncate">High</p>
+</div>
+<div class="shrink-0"><p class="text-text-secondary-dark text-sm font-normal leading-normal">Priority</p></div>
+</div>
+</section>
+<!-- Progress Bar -->
+<section class="mt-6">
+<div class="flex justify-between items-center mb-1">
+<span class="text-base font-medium text-text-secondary-dark">Progress</span>
+<span class="text-sm font-medium text-white">75%</span>
+</div>
+<div class="w-full bg-surface-dark rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 75%"></div>
+</div>
+</section>
+<!-- Description Section -->
+<section class="mt-8">
+<h3 class="text-lg font-semibold text-white mb-2">Description</h3>
+<p class="text-text-secondary-dark text-base leading-relaxed">
+                     Design and implement a secure RESTful API for user authentication. This includes endpoints for user registration, login (with JWT), logout, and password reset functionality. Ensure all endpoints are well-documented and tested.
+                 </p>
+</section>
+<!-- Attachments Section -->
+<section class="mt-8">
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-lg font-semibold text-white">Attachments</h3>
+<button class="text-primary text-sm font-medium">Add File</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-2 -mx-4 px-4">
+<div class="flex-shrink-0 w-32 h-24 rounded-lg bg-surface-dark flex flex-col items-center justify-center text-center p-2">
+<span class="material-symbols-outlined text-4xl text-primary">image</span>
+<p class="text-white text-xs mt-1 truncate">API_Flowchart.png</p>
+</div>
+<div class="flex-shrink-0 w-32 h-24 rounded-lg bg-surface-dark flex flex-col items-center justify-center text-center p-2">
+<span class="material-symbols-outlined text-4xl text-blue-400">description</span>
+<p class="text-white text-xs mt-1 truncate">Project_Specs.docx</p>
+</div>
+<div class="flex-shrink-0 w-32 h-24 rounded-lg bg-surface-dark flex flex-col items-center justify-center text-center p-2">
+<span class="material-symbols-outlined text-4xl text-red-400">picture_as_pdf</span>
+<p class="text-white text-xs mt-1 truncate">Design_Mockups.pdf</p>
+</div>
+</div>
+</section>
+<!-- Comments/Activity Feed -->
+<section class="mt-8">
+<h3 class="text-lg font-semibold text-white mb-4">Activity</h3>
+<div class="flex flex-col gap-4">
+<!-- Comment Item 1 -->
+<div class="flex items-start gap-3">
+<img class="h-10 w-10 rounded-full object-cover" data-alt="Avatar of Emily Carter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATOJ5H3eatHdwH7CSkmQ44GuYG3UlUTOCukC378wCLVnIPmcJk7AqJytz9GPunoM3UKrb2DKjlVdrHYhwAb6nKYgsE5bm3e4zi1tzBAqxhRqKoZQ4qdmK2qg4nLOoCr_qxznKA79ake8DvFE0NKiJZa4uIVxs_VuJwDUAmDJE3IqV0MS5gM16GUJLbxFvDHanV_VmJkXXEKjXjIQq-bEBvawBjFXE9xzX3Q7d0OH1BwzgCSSX2znEB79omPH1GxRxySOkuGIObujW1"/>
+<div class="flex-1">
+<div class="bg-surface-dark p-3 rounded-lg rounded-tl-none">
+<div class="flex justify-between items-center">
+<p class="text-white font-semibold text-sm">Emily Carter</p>
+<p class="text-text-secondary-dark text-xs">2h ago</p>
+</div>
+<p class="text-text-secondary-dark text-sm mt-1">Hey, can you please attach the latest design mockups? I need to check the updated login screen flow.</p>
+</div>
+</div>
+</div>
+<!-- Comment Item 2 -->
+<div class="flex items-start gap-3">
+<img class="h-10 w-10 rounded-full object-cover" data-alt="Avatar of Alex Hartman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrhOqLiWswfq5zKJZG2f3qmAGRYY82CpGMM0MnP6UyHCs88sPJtQUbHJo3sZN844Tk7Av6Yjj1hm_oPJww7eiU1LYQ0kFExljUSI6qi494kQJNFymcJgnagkdNS3VyvALolWTL2jsXzRap2CELrUIG7NeeydvEq0fpe9sYNTXwVTbZ2cdgqLR64jZcZECfX_N2L79E9a2HiOx_qeM1620Nn5xZZMqxnS0jOOfTvc5l-Qd0dALIywNiv8WQGj_Lcd-qfSeK_qEJaETI"/>
+<div class="flex-1">
+<div class="bg-surface-dark p-3 rounded-lg rounded-tl-none">
+<div class="flex justify-between items-center">
+<p class="text-white font-semibold text-sm">Alex Hartman</p>
+<p class="text-text-secondary-dark text-xs">1h ago</p>
+</div>
+<p class="text-text-secondary-dark text-sm mt-1">Sure, I've just uploaded them. Let me know if you need anything else!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Bar with CTA and Input -->
+<footer class="fixed bottom-0 left-0 right-0 bg-background-dark/80 backdrop-blur-sm p-4 border-t border-white/10">
+<div class="flex items-center gap-3">
+<input class="flex-1 bg-surface-dark border-none text-white rounded-lg h-12 px-4 placeholder:text-text-secondary-dark focus:ring-2 focus:ring-primary" placeholder="Add a comment..." type="text"/>
+<button class="flex items-center justify-center size-12 bg-primary text-background-dark rounded-lg flex-shrink-0">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</footer>
+</div>
+</body></html>

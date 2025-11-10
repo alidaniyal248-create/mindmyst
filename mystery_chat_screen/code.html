@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindMyst – The AI Mystery Challenge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3713ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glassmorphism {
+            background: rgba(43, 40, 57, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-border {
+            box-shadow: 0 0 8px 0 rgba(138, 43, 226, 0.4);
+        }
+        .icon-glow {
+            filter: drop-shadow(0 0 5px rgba(138, 43, 226, 0.7));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex h-screen w-full flex-col mx-auto max-w-lg bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Header Bar -->
+<header class="sticky top-0 z-10 w-full bg-background-dark/80 backdrop-blur-sm border-b border-white/10 px-4 pt-4">
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary icon-glow text-2xl">neurology</span>
+<p class="text-white text-lg font-bold">MindMyst</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary/80 text-xl">timer</span>
+<p class="text-white text-sm font-medium">08:34</p>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full bg-primary/20 text-primary icon-glow">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-2 pt-2 pb-4">
+<div class="flex gap-6 justify-between">
+<p class="text-white text-sm font-medium leading-normal">Detective Meter</p>
+<p class="text-primary text-sm font-bold">45%</p>
+</div>
+<div class="rounded-full bg-[#3f3b54]">
+<div class="h-2 rounded-full bg-gradient-to-r from-[#8A2BE2] to-[#00BFFF]" style="width: 45%;"></div>
+</div>
+</div>
+</header>
+<!-- Main Chat Area -->
+<main class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Witness Message -->
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0 border-2 border-cyan-400" data-alt="Avatar of the Witness character, a person with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo_6CbigjuD0BzXxsKpCxb66Xrg0c7gJqFxn7FjTuNw1B_9x7lcwo5zgCsWpTjcm1kPeFBxKZkL9xFmKANniCddT0JxQp_4B5ROi34hgB73zD6Qvc-i0KuyAUmgA31SIBcLECsh4bdULiApdM8Tbg5qWky1jA3eGQlt9JpM2ZLtbGxWRttGxMgZk3R93qBZwIqXDpWKmSposVoPrnYwfvOcShK9fwgpZlBcrccu8ubA14GK8CBHDQYeXjuSw0f985T0q4cikFqlhZA");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#a19db9] text-[13px] font-medium leading-normal max-w-[360px]">The Witness</p>
+<div class="text-base font-normal leading-normal flex max-w-[360px] rounded-xl rounded-bl-sm p-3 bg-gradient-to-br from-[#0052D4] to-[#4364F7] text-white">
+<p>I saw a shadow near the library just before the lights went out. It was tall, very tall.</p>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end gap-3 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-base font-normal leading-normal flex max-w-[360px] rounded-xl rounded-br-sm px-4 py-3 bg-white/90 dark:bg-slate-200 text-slate-800">Can you describe the shadow in more detail?</p>
+</div>
+</div>
+<!-- Suspect Message -->
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0 border-2 border-pink-500" data-alt="Avatar of the Suspect character, a man with a stern look" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCYPgQltGASDkepUSBl3-cCYILc17oQmagKhnlV9YRGrYONdgjJWs17azAtxh3X2VHjw8dzdq4LFkxBHQ9x1egNRzUKQr-zPueRgJZSGZhAhsg93oT6Kaz0fCrRJ6YTh755gE59KzcMp4TsdfDNHaOjZW8uZwrxa8OMDBix1pXW1uq4TsVokXvyI_W3vpGe2FIHIgB26DlI0PXbWs-rBrUures7RBXjpMNCwdDsWdk3-3zod0lrSlDumD1qwLYbU94Q58YFb7M5SBd7");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#a19db9] text-[13px] font-medium leading-normal max-w-[360px]">The Suspect</p>
+<div class="text-base font-normal leading-normal flex max-w-[360px] rounded-xl rounded-bl-sm p-3 bg-gradient-to-br from-[#6A3093] to-[#A044FF] text-white">
+<p>Why are you asking me? I was in the ballroom the entire time. Ask anyone.</p>
+</div>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-end gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 shrink-0 border-2 border-cyan-400" data-alt="Avatar of the Witness character, a person with glasses" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3Q6VFpob19au1eW-9qfAkb8xsMIlNl6R91sltHLHNnJjI_RGyVkuIFoQEQMoplualfEHmXDDPhcrCn9XpcjOJKPgtUCD012y8QfWFjtXh0iuW2WoE7NyQh6OYTZ9vjTlUo0lQRDodZUg09kpAjw8Z95PDsEExewOjc1xddiBbQB66me_c30QsBsGgipX7_PXZ3x3tVve-pm004Hh-nLxOl-A8iuJ6SU_WxHhsRoxlBLQx87D9WNo0pvUX2znd7THIudNPzB19Wf5D");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#a19db9] text-[13px] font-medium leading-normal max-w-[360px]">The Witness</p>
+<div class="text-base font-normal leading-normal flex max-w-[360px] rounded-xl rounded-bl-sm p-3 bg-gradient-to-br from-[#0052D4] to-[#4364F7]">
+<div class="flex items-center space-x-1">
+<span class="w-2 h-2 bg-white/80 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+<span class="w-2 h-2 bg-white/80 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+<span class="w-2 h-2 bg-white/80 rounded-full animate-bounce"></span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- AI Partner Side Panel (simulated as an overlay for this example) -->
+<div class="absolute bottom-20 right-4">
+<div class="relative w-72 rounded-xl p-4 glassmorphism glow-border">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary icon-glow text-2xl mt-1">psychology</span>
+<div class="flex-1">
+<h3 class="font-bold text-white">AI Partner</h3>
+<p class="text-sm text-slate-300 mt-1">Hint: Try asking the witness about the alibi. A new clue has been unlocked.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<footer class="sticky bottom-0 w-full bg-background-dark p-4 border-t border-white/10">
+<div class="flex items-center gap-3">
+<input class="flex-1 bg-[#2b2839] border-none text-white placeholder:text-gray-400 rounded-lg h-12 focus:ring-2 focus:ring-primary focus:ring-opacity-50" placeholder="Ask a question..." type="text"/>
+<button class="flex items-center justify-center size-12 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-2xl">send</span>
+</button>
+</div>
+</footer>
+</div>
+</body></html>

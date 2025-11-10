@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindMyst – The AI Mystery Challenge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3713ec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark group/design-root overflow-hidden">
+<!-- Animated Gradient Background -->
+<div class="absolute inset-0 z-0">
+<div class="absolute bottom-0 left-[-20%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(44,62,80,0.5),rgba(255,255,255,0))]"></div>
+<div class="absolute bottom-[-10%] right-[-20%] top-0 h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(74,47,189,0.4),rgba(255,255,255,0))]"></div>
+</div>
+<div class="relative z-10 flex h-full w-full flex-col items-center justify-center p-4">
+<div class="flex flex-col items-center text-center mb-16">
+<!-- HeadlineText -->
+<h1 class="text-white tracking-light text-[32px] font-bold leading-tight pt-6">MindMyst</h1>
+<!-- BodyText -->
+<p class="text-white/80 text-base font-normal leading-normal pt-1">Solve, Compete, Think Smarter.</p>
+</div>
+<div class="flex w-full max-w-sm flex-col items-stretch gap-4">
+<!-- Dual Player Mode Button -->
+<button class="glass-card group flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-xl p-4 ring-2 ring-transparent transition-all hover:ring-[#00f2fe]/50 focus:ring-[#00f2fe]">
+<span class="material-symbols-outlined text-[#00f2fe] text-3xl">groups</span>
+<span class="text-white text-lg font-bold leading-normal tracking-wide">Dual Player Mode</span>
+</button>
+<!-- Solo Mode Button -->
+<button class="glass-card group flex w-full cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-xl p-4 ring-2 ring-transparent transition-all hover:ring-white/30 focus:ring-white/50">
+<span class="material-symbols-outlined text-white/90 text-3xl">person</span>
+<span class="text-white text-lg font-bold leading-normal tracking-wide">Solo Mode</span>
+</button>
+</div>
+<div class="mt-12 flex w-full max-w-sm flex-col items-stretch">
+<!-- How to Play Button -->
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-transparent text-white/70 text-base font-bold leading-normal tracking-[0.015em] transition-colors hover:text-white">
+<span class="truncate">How to Play</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

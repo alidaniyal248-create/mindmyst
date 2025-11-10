@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00BFFF",
+              "background-light": "#f0f2f5",
+              "background-dark": "#1E1E1E",
+              "surface-dark": "#2a2a2a",
+              "text-light": "#1E1E1E",
+              "text-dark": "#FFFFFF",
+              "text-secondary-dark": "#A9A9A9"
+            },
+            fontFamily: {
+              "display": ["Poppins", "Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+            boxShadow: {
+              'soft': '0 4px 6px -1px rgba(0, 191, 255, 0.1), 0 2px 4px -2px rgba(0, 191, 255, 0.1)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden" style='font-family: Poppins, Manrope, "Noto Sans", sans-serif;'>
+<div class="flex-1 pb-24">
+<!-- Top App Bar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBO_K3a4OZUcfB12yJA2TYPuxqIfE6cacOe4IVI5ZaFs0qDDsyL3iQwpxFCKGMsu3fGX0viflKYtGdpr172MTE4preMaE2m_lQL_SjGWT7EkY_xciymmL5bKAIbWN3GrUFQ753FrrnHOnpwfO9ay20Mt2qxtBSFpj3ewbWId8wbjDaWAWqXbtiupO2BfCP5tpFSRhFXi22lQmA3_utvJ5w-mLz_MV7F3YipkmLRiCJIhUdXhCiEnIFT8pjWV6Oi6iOiJ-UXFz04B25I");'></div>
+<h2 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1">Good Morning, Alex</h2>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="relative flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-text-light dark:text-text-dark gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">notifications</span>
+<div class="absolute top-1 right-1.5 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-primary ring-2 ring-background-dark"></div>
+</button>
+</div>
+</div>
+<div class="p-4 space-y-6">
+<!-- Attendance Card -->
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-background-light dark:bg-surface-dark shadow-soft p-4 @container">
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-3">
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em]">Attendance</p>
+<div class="flex items-center gap-3 justify-between">
+<p class="text-text-light/80 dark:text-text-secondary-dark text-base font-normal leading-normal">Checked-in at: 09:02 AM</p>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal shadow-md">
+<span class="truncate">Check-Out</span>
+</button>
+</div>
+</div>
+</div>
+<!-- My Tasks Section -->
+<div class="space-y-4">
+<h3 class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em] px-0">Today's Tasks (3/5 Completed)</h3>
+<div class="flex flex-col gap-2">
+<!-- Task Item 1 (Completed) -->
+<div class="flex gap-4 bg-background-light dark:bg-surface-dark rounded-xl shadow-soft px-4 py-3 justify-between items-center">
+<div class="flex items-start gap-4 flex-1">
+<div class="flex size-7 items-center justify-center pt-0.5">
+<input checked="" class="h-5 w-5 rounded-md border-text-secondary-dark/50 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-text-secondary-dark/50" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Finalize Q3 Report Draft</p>
+<p class="text-text-light/80 dark:text-text-secondary-dark text-sm font-normal leading-normal">Due: 4:00 PM</p>
+</div>
+</div>
+<div class="w-16 h-1 rounded-full bg-primary/20"><div class="h-1 rounded-full bg-primary" style="width: 100%;"></div></div>
+</div>
+<!-- Task Item 2 (In Progress) -->
+<div class="flex gap-4 bg-background-light dark:bg-surface-dark rounded-xl shadow-soft px-4 py-3 justify-between items-center">
+<div class="flex items-start gap-4 flex-1">
+<div class="flex size-7 items-center justify-center pt-0.5">
+<input class="h-5 w-5 rounded-md border-text-secondary-dark/50 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-text-secondary-dark/50" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Prepare for Client Meeting</p>
+<p class="text-text-light/80 dark:text-text-secondary-dark text-sm font-normal leading-normal">Due: 11:00 AM</p>
+</div>
+</div>
+<div class="w-16 h-1 rounded-full bg-primary/20"><div class="h-1 rounded-full bg-primary" style="width: 75%;"></div></div>
+</div>
+<!-- Task Item 3 (Not Started) -->
+<div class="flex gap-4 bg-background-light dark:bg-surface-dark rounded-xl shadow-soft px-4 py-3 justify-between items-center">
+<div class="flex items-start gap-4 flex-1">
+<div class="flex size-7 items-center justify-center pt-0.5">
+<input class="h-5 w-5 rounded-md border-text-secondary-dark/50 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:border-text-secondary-dark/50" type="checkbox"/>
+</div>
+<div class="flex flex-1 flex-col justify-center">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Team Sync-up Call</p>
+<p class="text-text-light/80 dark:text-text-secondary-dark text-sm font-normal leading-normal">Due: 2:00 PM</p>
+</div>
+</div>
+<div class="w-16 h-1 rounded-full bg-primary/20"><div class="h-1 rounded-full bg-primary" style="width: 0%;"></div></div>
+</div>
+</div>
+</div>
+<!-- AI Insight Card -->
+<div class="relative flex flex-col items-stretch justify-start rounded-xl bg-background-light dark:bg-surface-dark shadow-soft p-4 @container">
+<div class="flex w-full min-w-72 grow flex-col items-start justify-center gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tips_and_updates</span>
+<p class="text-text-light dark:text-text-dark text-lg font-bold leading-tight tracking-[-0.015em]">AI Insight</p>
+</div>
+<p class="text-text-light/80 dark:text-text-secondary-dark text-sm font-normal leading-normal">Tip: Try the Pomodoro Technique for deep focus tasks. Work in 25-minute intervals with short breaks in between.</p>
+<button class="absolute top-2 right-2 flex cursor-pointer items-center justify-center rounded-full h-7 w-7 bg-transparent text-text-light/80 dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-base">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 h-20 bg-background-light/80 dark:bg-surface-dark/80 backdrop-blur-lg border-t border-white/10">
+<div class="flex justify-around items-center h-full max-w-lg mx-auto">
+<a class="flex flex-col items-center justify-center text-primary w-1/4" href="#">
+<span class="material-symbols-outlined fill">dashboard</span>
+<span class="text-xs font-semibold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-light/80 dark:text-text-secondary-dark w-1/4" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-xs">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-light/80 dark:text-text-secondary-dark w-1/4" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-xs">Team</span>
+</a>
+<a class="flex flex-col items-center justify-center text-text-light/80 dark:text-text-secondary-dark w-1/4" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs">Profile</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>

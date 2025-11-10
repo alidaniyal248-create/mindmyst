@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#6C63FF",
+              "accent": "#00FFFF",
+              "background-light": "#F0F0F8",
+              "background-dark": "#0F0F1A",
+              "card-dark": "#1A1A2E",
+              "card-light": "#FFFFFF",
+              "text-light-primary": "#1A1A2E",
+              "text-light-secondary": "#6E6E80",
+              "text-dark-primary": "#FFFFFF",
+              "text-dark-secondary": "#E0E0E0",
+            },
+            fontFamily: {
+              "display": ["Poppins", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.75rem", "lg": "1rem", "xl": "1.25rem", "full": "9999px"},
+            boxShadow: {
+              'glow-cyan': '0 0 12px 2px rgba(0, 255, 255, 0.4)',
+              'glow-purple': '0 0 12px 2px rgba(108, 99, 255, 0.4)',
+              'neumorphic-dark': '5px 5px 10px #0a0a10, -5px -5px 10px #141424',
+              'neumorphic-dark-inset': 'inset 5px 5px 10px #0a0a10, inset -5px -5px 10px #141424',
+              'neumorphic-light': '5px 5px 10px #d9d9e2, -5px -5px 10px #ffffff',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark text-text-light-primary dark:text-text-dark-primary group/design-root overflow-x-hidden">
+<!-- Top App Bar -->
+<div class="flex items-center p-4 pt-6">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12 border-2 border-primary" data-alt="User's profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZ7cwzzC5Xjgo8_Xg_Qo0TmkCcY1ObHNMyKblKkE2mwwYi5hEu2av3t0Hl2l5X4hWiWHfi1H7XVm1rW6bvgT1Xd-XG0cgHZOZKV9uRSNI-jClAq9z4z-_2HVRXEWmnT1SMdM67OxvdxsEMPTzb2Hc-oaF1PPSky9ciMgFPjVHAeEhsHWveK9F1wC2Je3ApK9EpZJqND36-xrunf97S9Hd75CJO8TXjpjJabJZOvgRKjmDlCpIcKr-jrDoGwBtwJpLA5zV00vzp0p51");'></div>
+</div>
+<div class="flex-1 ml-4">
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em]">Hello, Jessica</h2>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal">AI Research Intern</p>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full size-12 bg-card-light dark:bg-card-dark text-primary shadow-neumorphic-light dark:shadow-neumorphic-dark min-w-0 p-0">
+<span class="material-symbols-outlined text-primary text-2xl">notifications</span>
+</button>
+</div>
+</div>
+<!-- Action Panel: Attendance -->
+<div class="p-4 @container">
+<div class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl bg-card-light dark:bg-card-dark p-5 shadow-neumorphic-light dark:shadow-neumorphic-dark @[480px]:flex-row @[480px]:items-center">
+<div class="flex flex-col gap-1">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-bold leading-tight">Attendance Status: Present</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Checked in at 09:00 AM</p>
+</div>
+<label class="relative flex h-[36px] w-[60px] cursor-pointer items-center rounded-full p-1 transition-all duration-300 has-[:checked]:bg-primary has-[:checked]:shadow-glow-cyan bg-background-light dark:bg-background-dark shadow-neumorphic-light dark:shadow-neumorphic-dark-inset">
+<div class="h-[28px] w-[28px] rounded-full bg-white transition-transform duration-300 transform translate-x-0 has-[:checked]:translate-x-[24px]"></div>
+<input checked="" class="invisible absolute" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Section Header: Today's Tasks -->
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Today's Tasks</h2>
+<div class="flex flex-col gap-4 px-4 pb-24">
+<!-- List Item 1 -->
+<div class="flex gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-neumorphic-light dark:shadow-neumorphic-dark justify-between">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">model_training</span>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Develop new AI model</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Project Phoenix</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="w-full overflow-hidden rounded-full bg-background-light dark:bg-background-dark h-2 shadow-inner"><div class="h-full rounded-full bg-accent" style="width: 75%;"></div></div>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">75%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-neumorphic-light dark:shadow-neumorphic-dark justify-between">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">groups</span>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Team Sync-Up Meeting</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">11:00 AM - Conference Room 3</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="w-full overflow-hidden rounded-full bg-background-light dark:bg-background-dark h-2 shadow-inner"><div class="h-full rounded-full bg-accent" style="width: 100%;"></div></div>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">Done</p>
+</div>
+</div>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-neumorphic-light dark:shadow-neumorphic-dark justify-between">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">bug_report</span>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Debug Production Server Issue</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Project Sentinel</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="w-full overflow-hidden rounded-full bg-background-light dark:bg-background-dark h-2 shadow-inner"><div class="h-full rounded-full bg-accent" style="width: 20%;"></div></div>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">20%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- List Item 4 -->
+<div class="flex gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-neumorphic-light dark:shadow-neumorphic-dark justify-between">
+<div class="flex items-start gap-4 w-full">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/20 shrink-0 size-12">
+<span class="material-symbols-outlined text-2xl">feed</span>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-1">
+<p class="text-text-light-primary dark:text-text-dark-primary text-base font-medium leading-normal">Write Documentation for API</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Internal Knowledge Base</p>
+<div class="flex items-center gap-2 pt-1">
+<div class="w-full overflow-hidden rounded-full bg-background-light dark:bg-background-dark h-2 shadow-inner"><div class="h-full rounded-full bg-accent" style="width: 0%;"></div></div>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-medium leading-normal">0%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 h-20 bg-card-light/80 dark:bg-card-dark/80 backdrop-blur-lg border-t border-primary/20">
+<div class="flex h-full justify-around items-center max-w-lg mx-auto">
+<button class="flex flex-col items-center justify-center gap-1 text-primary">
+<div class="rounded-full bg-primary/20 p-3 shadow-glow-purple">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+</div>
+<span class="text-xs font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-text-light-secondary dark:text-text-dark-secondary">
+<span class="material-symbols-outlined text-2xl">checklist</span>
+<span class="text-xs font-medium">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-text-light-secondary dark:text-text-dark-secondary">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+<span class="text-xs font-medium">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 text-text-light-secondary dark:text-text-dark-secondary">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-xs font-medium">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
